@@ -512,6 +512,95 @@ button{ font-family:var(--font-body); cursor:pointer; }
   @media (max-width:720px){ .tr-macros{ grid-template-columns:1fr; gap:10px; } }
   .receipt-item-row{ grid-template-columns:2fr 1fr 1fr 1fr !important; }
   @media (max-width:720px){ .receipt-item-row{ grid-template-columns:1fr !important; } }
+
+/* ================= NEU: Suche, Portionen, Woche, Kochmodus, Rueckgaengig ================= */
+
+/* --- Rezeptsuche mit Vorschlaegen --- */
+.recipe-search{ position:relative; margin:14px 0 4px; }
+.recipe-search input{ width:100%; padding:11px 36px 11px 14px; font-size:15px; color:var(--text);
+  background:var(--glass-soft); border:1px solid var(--stroke); border-radius:var(--radius-sm, 4px); }
+.recipe-search input:focus{ outline:none; border-color:var(--gold-bright); box-shadow:0 0 0 1px rgba(240,206,154,.3); }
+.recipe-search > button{ position:absolute; right:6px; top:50%; transform:translateY(-50%);
+  width:26px; height:26px; line-height:1; font-size:18px; color:var(--text-soft);
+  background:none; border:none; cursor:pointer; }
+.recipe-search > button:hover{ color:var(--gold-bright); }
+.recipe-suggest{ position:absolute; left:0; right:0; top:calc(100% + 4px); z-index:40;
+  max-height:300px; overflow-y:auto; background:rgba(26,19,13,.97); border:1px solid var(--stroke);
+  box-shadow:0 18px 44px rgba(0,0,0,.5); }
+.recipe-suggest__item{ display:flex; flex-direction:column; gap:2px; width:100%; padding:10px 13px;
+  text-align:left; background:none; border:none; border-bottom:1px solid var(--stroke-2); cursor:pointer; }
+.recipe-suggest__item:last-child{ border-bottom:none; }
+.recipe-suggest__item:hover,
+.recipe-suggest__item.is-active{ background:rgba(240,206,154,.12); }
+.recipe-suggest__name{ font-size:14px; color:var(--text); }
+.recipe-suggest__why{ font-size:11.5px; color:var(--text-soft); }
+.recipe-suggest mark{ background:none; color:var(--gold-bright); font-weight:500; }
+.recipe-suggest__empty{ padding:12px 13px; font-size:13px; color:var(--text-soft); }
+
+/* --- Portionen --- */
+.servings-row{ display:flex; align-items:center; gap:10px; margin:12px 0 4px;
+  font-size:12.5px; color:var(--text-soft); flex-wrap:wrap; }
+.servings-ctrl{ display:inline-flex; align-items:center; border:1px solid var(--stroke); }
+.servings-ctrl button{ width:34px; height:32px; font-size:17px; line-height:1; color:var(--gold-bright);
+  background:none; border:none; cursor:pointer; }
+.servings-ctrl button:hover{ background:rgba(240,206,154,.14); }
+.servings-ctrl button:disabled{ opacity:.3; cursor:default; }
+.servings-ctrl input{ width:46px; height:32px; text-align:center; font-size:15px; color:var(--text);
+  background:none; border:none; border-left:1px solid var(--stroke-2); border-right:1px solid var(--stroke-2);
+  -moz-appearance:textfield; }
+.servings-ctrl input::-webkit-outer-spin-button,
+.servings-ctrl input::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+.servings-hint{ font-size:11.5px; color:var(--text-dim); }
+.recipe-actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+
+/* --- Woche in Liste --- */
+.cal-actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.week-days{ display:grid; grid-template-columns:repeat(auto-fit, minmax(120px,1fr)); gap:6px; margin:8px 0 12px; }
+.week-day{ display:flex; flex-direction:column; gap:2px; padding:9px 11px; text-align:left;
+  background:var(--glass-soft); border:1px solid var(--stroke-2); cursor:pointer; }
+.week-day.is-on{ border-color:var(--gold-bright); background:rgba(240,206,154,.14); }
+.week-day.is-empty{ opacity:.4; cursor:default; }
+.week-day__name{ font-size:12.5px; color:var(--text); }
+.week-day__meta{ font-size:11px; color:var(--text-soft); }
+
+/* --- Screenshot-Import --- */
+.shot-input{ width:100%; margin-top:6px; font-size:13px; color:var(--text-soft); }
+
+/* --- Rueckgaengig --- */
+#undoBtn{ border-color:var(--gold-bright); color:var(--gold-bright); }
+
+/* --- Kochmodus --- */
+.cook-overlay{ position:fixed; inset:0; z-index:9500; display:flex; align-items:stretch;
+  background:rgba(10,7,4,.96); }
+.cook-overlay[hidden]{ display:none !important; }
+.cook-screen{ display:flex; flex-direction:column; width:100%; max-width:720px; margin:0 auto;
+  padding:22px 22px calc(22px + env(safe-area-inset-bottom)); }
+.cook-top{ display:flex; align-items:center; gap:12px; }
+.cook-recipe{ flex:1; font-family:var(--font-display); font-size:17px; color:var(--gold-bright);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.cook-close{ width:38px; height:38px; font-size:26px; line-height:1; color:var(--text-soft);
+  background:none; border:1px solid var(--stroke); cursor:pointer; }
+.cook-progress{ height:3px; margin:16px 0 10px; background:var(--stroke-2); }
+.cook-progress__bar{ height:100%; width:0%; background:var(--gold-bright); transition:width .3s ease; }
+.cook-count{ margin:0; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--text-soft); }
+.cook-step{ flex:1; display:flex; align-items:center; margin:0; padding:18px 0;
+  font-family:var(--font-display); font-size:28px; line-height:1.3; color:var(--text); }
+.cook-timer{ display:flex; align-items:center; gap:14px; padding:14px 0; border-top:1px solid var(--stroke-2); }
+.cook-timer[hidden]{ display:none !important; }
+.cook-timer__clock{ font-family:var(--font-display); font-size:34px; color:var(--gold-bright);
+  font-variant-numeric:tabular-nums; }
+.cook-timer.is-done .cook-timer__clock{ color:#FFB4A2; animation:cookBlink 1s steps(2) infinite; }
+@keyframes cookBlink{ 50%{ opacity:.25; } }
+.cook-ings{ max-height:26vh; overflow-y:auto; padding:12px 0; border-top:1px solid var(--stroke-2);
+  font-size:13px; line-height:1.7; color:var(--text-soft); }
+.cook-ings b{ display:block; margin-bottom:5px; font-weight:500; font-size:10.5px;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--text-dim); }
+.cook-nav{ display:flex; gap:10px; padding-top:14px; border-top:1px solid var(--stroke-2); }
+.cook-nav .btn{ flex:1; }
+@media (max-width:720px){
+  .cook-step{ font-size:23px; }
+  .cook-timer__clock{ font-size:29px; }
+}
 </style>
 </head>
 <body>
@@ -650,6 +739,8 @@ button{ font-family:var(--font-body); cursor:pointer; }
         </div>
         <button class="btn btn--outline btn--small" id="copyFromLast" hidden>Aus letzter &uuml;bernehmen</button>
         <button class="btn btn--outline btn--small" id="toggleHistory" hidden>Historie</button>
+        <button class="btn btn--outline btn--small" id="undoBtn" hidden>&#8630; R&uuml;ckg&auml;ngig</button>
+        <button class="btn btn--outline btn--small" id="toCalendarBtn">&rarr; Zum Kalender</button>
         <button class="btn btn--outline btn--small" id="downloadListBtn">&#11015; Liste sichern</button>
         <button class="btn btn--gold btn--small" id="estimateCostBtn">&#128180; Kosten sch&auml;tzen</button>
         <button class="btn btn--outline" id="completeList">Liste abschlie&szlig;en &#10003;</button>
@@ -688,12 +779,22 @@ button{ font-family:var(--font-body); cursor:pointer; }
         </div>
       </div>
       <div id="calBody" class="cal-body"></div>
+      <div class="cal-actions">
+        <button type="button" class="btn btn--gold btn--small" id="weekImportBtn">&#128722; Woche in Liste &uuml;bernehmen</button>
+        <button type="button" class="btn btn--outline btn--small" id="toShoppingBtn">&rarr; Zum Wocheneinkauf</button>
+      </div>
     </div>
 
     <div class="widget recipes-widget reveal">
       <div class="recipes-head">
         <h3 class="recipes-title">Rezepte</h3>
         <button class="btn btn--gold btn--small" id="openImportModal">+ Rezept importieren</button>
+      </div>
+      <div class="recipe-search">
+        <input type="search" id="recipeSearch" placeholder="Rezept oder Zutat suchen&hellip;"
+               aria-label="Rezepte durchsuchen" autocomplete="off" spellcheck="false">
+        <button type="button" id="recipeSearchClear" aria-label="Suche leeren" hidden>&times;</button>
+        <div class="recipe-suggest" id="recipeSuggest" hidden></div>
       </div>
       <div class="recipe-gallery" id="recipeGallery" hidden></div>
       <p class="section__desc" id="recipesEmpty" hidden>Noch keine Rezepte &mdash; importiere eins oder lass dir unten welche vorschlagen.</p>
@@ -1003,13 +1104,14 @@ button{ font-family:var(--font-body); cursor:pointer; }
       <button type="button" id="autoExtractBtn" class="btn btn--gold btn--small">&#10024; Zutaten automatisch erkennen</button>
     </div>
 
+    <label class="field-label" for="importShot">Oder Screenshot des Beitrags
+      <span class="field-label__hint">(f&uuml;r Instagram &mdash; dort gibt die Seite ohne Login nichts heraus)</span></label>
+    <input type="file" id="importShot" accept="image/*" class="shot-input">
+    <p class="modal-note" id="extractNote"></p>
+
     <label class="field-label" for="importIngredients">Zutaten <span class="field-label__hint">(automatisch erkannt oder eine Zeile pro Zutat)</span></label>
     <textarea id="importIngredients" rows="5" placeholder="1 Zwiebel&#10;400 g Haehnchenbrust&#10;2 EL Sojasauce"></textarea>
 
-    <div class="field-row">
-      <button type="button" id="estimateCaloriesBtn" class="btn btn--outline btn--small">&#128293; Kalorien sch&auml;tzen</button>
-      <span class="modal-note" id="caloriesNote"></span>
-    </div>
     <div id="ingredientCalories" class="ingredient-calories"></div>
     <p class="recipe-total-calories" id="recipeTotalCalories" hidden></p>
 
@@ -1017,6 +1119,47 @@ button{ font-family:var(--font-body); cursor:pointer; }
     <select id="importDay"></select>
 
     <button type="button" class="btn btn--gold btn--block" id="saveImport">Rezept speichern</button>
+  </div>
+</div>
+
+<!-- ================= MODAL: WOCHE IN LISTE ================= -->
+<div class="modal-overlay" id="weekModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="weekTitle">
+    <button class="modal-close" id="closeWeekModal" type="button" aria-label="Schliessen">&times;</button>
+    <h3 id="weekTitle">Woche in Liste &uuml;bernehmen</h3>
+    <p class="modal-hint" id="weekRange"></p>
+
+    <label class="field-label">Tage w&auml;hlen</label>
+    <div class="week-days" id="weekDays"></div>
+    <button type="button" class="btn btn--outline btn--small" id="weekAll">Alle Tage</button>
+
+    <label class="field-label" for="weekList">Zielliste</label>
+    <select id="weekList"></select>
+
+    <button type="button" class="btn btn--gold btn--block" id="weekRun">Zutaten &uuml;bernehmen</button>
+    <p class="modal-note" id="weekNote"></p>
+  </div>
+</div>
+
+<!-- ================= KOCHMODUS ================= -->
+<div class="cook-overlay" id="cookModal" hidden>
+  <div class="cook-screen" role="dialog" aria-modal="true" aria-labelledby="cookTitle">
+    <div class="cook-top">
+      <span class="cook-recipe" id="cookTitle"></span>
+      <button type="button" class="cook-close" id="cookClose" aria-label="Kochmodus beenden">&times;</button>
+    </div>
+    <div class="cook-progress"><div class="cook-progress__bar" id="cookBar"></div></div>
+    <p class="cook-count" id="cookCount"></p>
+    <p class="cook-step" id="cookStep"></p>
+    <div class="cook-timer" id="cookTimer" hidden>
+      <span class="cook-timer__clock" id="cookClock">00:00</span>
+      <button type="button" class="btn btn--outline btn--small" id="cookTimerBtn">Timer starten</button>
+    </div>
+    <div class="cook-ings" id="cookIngs"></div>
+    <div class="cook-nav">
+      <button type="button" class="btn btn--outline" id="cookPrev">&larr; Zur&uuml;ck</button>
+      <button type="button" class="btn btn--gold" id="cookNext">Weiter &rarr;</button>
+    </div>
   </div>
 </div>
 
@@ -1035,8 +1178,8 @@ button{ font-family:var(--font-body); cursor:pointer; }
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="config.js?v=42"></script>
-<script src="script.js?v=42"></script>
+<script src="config.js?v=46"></script>
+<script src="script.js?v=46"></script>
 <script src="linkify.js?v=1"></script>
 </body>
 </html>
